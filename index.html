@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camera Watch - Live Monitoring</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">Camera Watch</h1>
+            <p class="subtitle">Live Monitoring System</p>
+        </header>
+
+        <main class="main-content">
+            <div class="video-container">
+                <video id="videoElement" autoplay playsinline></video>
+                <div id="permissionOverlay" class="permission-overlay">
+                    <div class="permission-content">
+                        <div class="camera-icon">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                                <circle cx="12" cy="13" r="4"></circle>
+                            </svg>
+                        </div>
+                        <h2>Camera Access Required</h2>
+                        <p>This application needs permission to access your camera for live monitoring.</p>
+                        <button id="requestPermissionBtn" class="btn btn-primary">Enable Camera</button>
+                    </div>
+                </div>
+                <div id="errorOverlay" class="error-overlay hidden">
+                    <div class="error-content">
+                        <div class="error-icon">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="15" y1="9" x2="9" y2="15"></line>
+                                <line x1="9" y1="9" x2="15" y2="15"></line>
+                            </svg>
+                        </div>
+                        <h2>Camera Access Denied</h2>
+                        <p id="errorMessage">Unable to access camera. Please check your browser settings and grant camera permissions.</p>
+                        <button id="retryBtn" class="btn btn-secondary">Try Again</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="status-bar">
+                    <div class="status-indicator">
+                        <span id="statusDot" class="status-dot"></span>
+                        <span id="statusText" class="status-text">Waiting for permission</span>
+                    </div>
+                    <div id="recordingTime" class="recording-time hidden">00:00:00</div>
+                </div>
+
+                <div class="control-buttons">
+                    <button id="stopBtn" class="btn btn-danger hidden">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+                        </svg>
+                        Stop Camera
+                    </button>
+                    <button id="startBtn" class="btn btn-success hidden">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        Start Camera
+                    </button>
+                    <button id="switchCameraBtn" class="btn btn-secondary hidden">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 1l4 4-4 4"></path>
+                            <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                            <path d="M7 23l-4-4 4-4"></path>
+                            <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                        </svg>
+                        Switch Camera
+                    </button>
+                </div>
+            </div>
+
+            <div class="info-panel">
+                <div class="info-item">
+                    <h3>Camera Info</h3>
+                    <p id="cameraInfo">No camera active</p>
+                </div>
+                <div class="info-item">
+                    <h3>Resolution</h3>
+                    <p id="resolutionInfo">-</p>
+                </div>
+                <div class="info-item">
+                    <h3>Frame Rate</h3>
+                    <p id="frameRateInfo">-</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Camera Watch &copy; 2025 | Secure Live Monitoring</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
